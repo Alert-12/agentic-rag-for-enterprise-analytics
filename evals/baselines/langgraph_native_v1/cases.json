@@ -1,0 +1,2481 @@
+[
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "kpi_handbook.md",
+          "modality": "text",
+          "score": 0.49299538390957764
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_kpi_001",
+    "duration_ms": 2.341,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.144364+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "business_glossary.md",
+          "modality": "text",
+          "score": 0.2402632663271676
+        },
+        {
+          "block_type": "text",
+          "filename": "kpi_handbook.md",
+          "modality": "text",
+          "score": 0.21212796165417025
+        },
+        {
+          "block_type": "text",
+          "filename": "kpi_handbook.md",
+          "modality": "text",
+          "score": 0.2037385745339071
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_gmv_002",
+    "duration_ms": 1.169,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.352142+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "hits": [],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_aov_003",
+    "duration_ms": 1.079,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.365670+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "olist_envios_rules_for_rag.md",
+          "modality": "text",
+          "score": 0.4251720349602846
+        },
+        {
+          "block_type": "text",
+          "filename": "olist_envios_rules_for_rag.md",
+          "modality": "text",
+          "score": 0.21938073758194662
+        },
+        {
+          "block_type": "text",
+          "filename": "olist_envios_rules_for_rag.md",
+          "modality": "text",
+          "score": 0.1613619606328628
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_envios_pickup_004",
+    "duration_ms": 1.103,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.378686+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "olist_envios_rules_for_rag.md",
+          "modality": "text",
+          "score": 0.29390193349024596
+        },
+        {
+          "block_type": "text",
+          "filename": "olist_company_overview_for_rag.md",
+          "modality": "text",
+          "score": 0.21005436789499982
+        },
+        {
+          "block_type": "text",
+          "filename": "olist_envios_rules_for_rag.md",
+          "modality": "text",
+          "score": 0.19501754976049715
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_envios_returns_005",
+    "duration_ms": 1.138,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.390588+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "orders_data_dictionary.md",
+          "modality": "text",
+          "score": 0.4543454688220284
+        },
+        {
+          "block_type": "text",
+          "filename": "kpi_handbook.md",
+          "modality": "text",
+          "score": 0.37471063215291767
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_payment_field_006",
+    "duration_ms": 1.111,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.402396+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "olist_company_overview_for_rag.md",
+          "modality": "text",
+          "score": 0.2559404335117239
+        },
+        {
+          "block_type": "text",
+          "filename": "olist_envios_rules_for_rag.md",
+          "modality": "text",
+          "score": 0.1394515426526831
+        },
+        {
+          "block_type": "text",
+          "filename": "olist_company_overview_for_rag.md",
+          "modality": "text",
+          "score": 0.12136037644066441
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_olist_company_007",
+    "duration_ms": 1.144,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.414089+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "answer_general",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "general",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "kpi_handbook.md",
+          "modality": "text",
+          "score": 0.3892626860730096
+        },
+        {
+          "block_type": "text",
+          "filename": "business_glossary.md",
+          "modality": "text",
+          "score": 0.18457757844999045
+        },
+        {
+          "block_type": "text",
+          "filename": "kpi_handbook.md",
+          "modality": "text",
+          "score": 0.13487478185425902
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_high_contribution_008",
+    "duration_ms": 1.086,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.425759+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "security_privacy_design.md",
+          "modality": "text",
+          "score": 0.36370711669904743
+        },
+        {
+          "block_type": "text",
+          "filename": "kpi_handbook.md",
+          "modality": "text",
+          "score": 0.17840519176643618
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_readonly_009",
+    "duration_ms": 1.123,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.437434+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "kpi_handbook.md",
+          "modality": "text",
+          "score": 0.4868157804201375
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_delivery_delay_010",
+    "duration_ms": 1.097,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.449989+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "hits": [
+        {
+          "block_type": "text",
+          "filename": "olist_envios_rules_for_rag.md",
+          "modality": "text",
+          "score": 0.3961620863432199
+        },
+        {
+          "block_type": "text",
+          "filename": "olist_company_overview_for_rag.md",
+          "modality": "text",
+          "score": 0.34476764484331157
+        },
+        {
+          "block_type": "text",
+          "filename": "olist_company_overview_for_rag.md",
+          "modality": "text",
+          "score": 0.21635675317398362
+        }
+      ],
+      "retriever": "legacy_tfidf"
+    },
+    "actual_route": null,
+    "case_id": "doc_unknown_policy_011",
+    "duration_ms": 1.126,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.462910+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "order_count"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 1,
+        "rows": [
+          {
+            "order_count": 99441
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT COUNT(*) AS order_count FROM fact_orders",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_count_001",
+    "duration_ms": 14.985,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.475804+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "total_gmv"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 1,
+        "rows": [
+          {
+            "total_gmv": 16008872.12
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT ROUND(SUM(gmv), 2) AS total_gmv FROM fact_orders",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_sum_gmv_002",
+    "duration_ms": 5.768,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.505431+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "average_review_score"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 1,
+        "rows": [
+          {
+            "average_review_score": 4.0868
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT ROUND(AVG(review_score_mean), 4) AS average_review_score FROM fact_orders WHERE NOT review_score_mean IS NULL",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_average_review_003",
+    "duration_ms": 5.447,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.525285+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "customer_state",
+          "order_count"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 3,
+        "rows": [
+          {
+            "customer_state": "SP",
+            "order_count": 23871
+          },
+          {
+            "customer_state": "RJ",
+            "order_count": 6571
+          },
+          {
+            "customer_state": "MG",
+            "order_count": 6181
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT customer_state, COUNT(*) AS order_count FROM fact_orders WHERE order_purchase_timestamp >= CAST('2018-01-01' AS DATE) AND order_purchase_timestamp < CAST('2019-01-01' AS DATE) GROUP BY customer_state ORDER BY order_count DESC, customer_state LIMIT 3",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_top_states_2018_004",
+    "duration_ms": 7.704,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.544456+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "purchase_month",
+          "gmv"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 12,
+        "rows": [
+          {
+            "gmv": 138488.04,
+            "purchase_month": "2017-01"
+          },
+          {
+            "gmv": 291908.01,
+            "purchase_month": "2017-02"
+          },
+          {
+            "gmv": 449863.6,
+            "purchase_month": "2017-03"
+          },
+          {
+            "gmv": 417788.03,
+            "purchase_month": "2017-04"
+          },
+          {
+            "gmv": 592918.82,
+            "purchase_month": "2017-05"
+          },
+          {
+            "gmv": 511276.38,
+            "purchase_month": "2017-06"
+          },
+          {
+            "gmv": 592382.92,
+            "purchase_month": "2017-07"
+          },
+          {
+            "gmv": 674396.32,
+            "purchase_month": "2017-08"
+          },
+          {
+            "gmv": 727762.45,
+            "purchase_month": "2017-09"
+          },
+          {
+            "gmv": 779677.88,
+            "purchase_month": "2017-10"
+          },
+          {
+            "gmv": 1194882.8,
+            "purchase_month": "2017-11"
+          },
+          {
+            "gmv": 878401.48,
+            "purchase_month": "2017-12"
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT purchase_month, ROUND(SUM(gmv), 2) AS gmv FROM fact_orders WHERE order_purchase_timestamp >= CAST('2017-01-01' AS DATE) AND order_purchase_timestamp < CAST('2018-01-01' AS DATE) GROUP BY purchase_month ORDER BY purchase_month",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_monthly_gmv_2017_005",
+    "duration_ms": 7.953,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.566337+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "customer_state",
+          "order_status",
+          "order_count"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 10,
+        "rows": [
+          {
+            "customer_state": "SP",
+            "order_count": 40501,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "RJ",
+            "order_count": 12350,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "MG",
+            "order_count": 11354,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "RS",
+            "order_count": 5345,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "PR",
+            "order_count": 4923,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "SC",
+            "order_count": 3546,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "BA",
+            "order_count": 3256,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "DF",
+            "order_count": 2080,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "ES",
+            "order_count": 1995,
+            "order_status": "delivered"
+          },
+          {
+            "customer_state": "GO",
+            "order_count": 1957,
+            "order_status": "delivered"
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT customer_state, order_status, COUNT(*) AS order_count FROM fact_orders WHERE order_status IN ('delivered', 'canceled') GROUP BY customer_state, order_status ORDER BY order_count DESC, customer_state, order_status LIMIT 10",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_state_status_006",
+    "duration_ms": 7.985,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.588159+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "payment_type",
+          "payment_count",
+          "payment_value"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 5,
+        "rows": [
+          {
+            "payment_count": 76795,
+            "payment_type": "credit_card",
+            "payment_value": 12542084.19
+          },
+          {
+            "payment_count": 19784,
+            "payment_type": "boleto",
+            "payment_value": 2869361.27
+          },
+          {
+            "payment_count": 5775,
+            "payment_type": "voucher",
+            "payment_value": 379436.87
+          },
+          {
+            "payment_count": 1529,
+            "payment_type": "debit_card",
+            "payment_value": 217989.79
+          },
+          {
+            "payment_count": 3,
+            "payment_type": "not_defined",
+            "payment_value": 0.0
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT payment_type, COUNT(*) AS payment_count, ROUND(SUM(payment_value), 2) AS payment_value FROM fact_payments GROUP BY payment_type ORDER BY payment_value DESC, payment_type",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_payments"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_payment_mix_007",
+    "duration_ms": 7.119,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.610364+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "order_id",
+          "customer_state"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 0,
+        "rows": [],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT order_id, customer_state FROM fact_orders WHERE order_purchase_timestamp >= CAST('2025-01-01' AS DATE) AND order_purchase_timestamp < CAST('2026-01-01' AS DATE) ORDER BY order_id",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_empty_2025_008",
+    "duration_ms": 5.324,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.631169+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "average_order_value"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 1,
+        "rows": [
+          {
+            "average_order_value": 160.9886
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT ROUND(SUM(gmv) / NULLIF(COUNT(DISTINCT order_id), 0), 4) AS average_order_value FROM fact_orders",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_aov_nullif_009",
+    "duration_ms": 12.623,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.651408+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "is_delayed",
+          "average_review_score",
+          "order_count"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 2,
+        "rows": [
+          {
+            "average_review_score": 4.2148,
+            "is_delayed": false,
+            "order_count": 91011
+          },
+          {
+            "average_review_score": 2.5666,
+            "is_delayed": true,
+            "order_count": 7662
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT is_delayed, ROUND(AVG(review_score_mean), 4) AS average_review_score, COUNT(*) AS order_count FROM fact_orders WHERE NOT review_score_mean IS NULL AND NOT is_delayed IS NULL GROUP BY is_delayed ORDER BY is_delayed",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_delay_rating_010",
+    "duration_ms": 7.377,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.678576+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "review_score",
+          "review_count"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 5,
+        "rows": [
+          {
+            "review_count": 11424,
+            "review_score": 1
+          },
+          {
+            "review_count": 3151,
+            "review_score": 2
+          },
+          {
+            "review_count": 8179,
+            "review_score": 3
+          },
+          {
+            "review_count": 19142,
+            "review_score": 4
+          },
+          {
+            "review_count": 57328,
+            "review_score": 5
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT review_score, COUNT(*) AS review_count FROM fact_reviews GROUP BY review_score ORDER BY review_score",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_reviews"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_review_distribution_011",
+    "duration_ms": 5.614,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.700216+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "order_count"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 1,
+        "rows": [
+          {
+            "order_count": 800
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT COUNT(*) AS order_count FROM fact_orders WHERE order_purchase_timestamp >= CAST('2017-01-01 00:00:00' AS TIMESTAMP) AND order_purchase_timestamp < CAST('2017-02-01 00:00:00' AS TIMESTAMP)",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_january_boundary_012",
+    "duration_ms": 6.227,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.720013+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "product_category_name_english",
+          "gmv"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 5,
+        "rows": [
+          {
+            "gmv": 1441248.07,
+            "product_category_name_english": "health_beauty"
+          },
+          {
+            "gmv": 1305541.61,
+            "product_category_name_english": "watches_gifts"
+          },
+          {
+            "gmv": 1241681.72,
+            "product_category_name_english": "bed_bath_table"
+          },
+          {
+            "gmv": 1156656.48,
+            "product_category_name_english": "sports_leisure"
+          },
+          {
+            "gmv": 1059272.4,
+            "product_category_name_english": "computers_accessories"
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "WITH category_gmv AS (SELECT product_category_name_english, ROUND(SUM(item_gmv), 2) AS gmv FROM fact_order_items WHERE NOT product_category_name_english IS NULL GROUP BY product_category_name_english) SELECT product_category_name_english, gmv FROM category_gmv ORDER BY gmv DESC, product_category_name_english LIMIT 5",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_order_items"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_cte_category_013",
+    "duration_ms": 7.693,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.740707+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "order_count"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 1,
+        "rows": [
+          {
+            "order_count": 99441
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "WITH order_ids AS (SELECT order_id FROM fact_orders) SELECT COUNT(order_id) AS order_count FROM order_ids",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_cte_equivalent_count_014",
+    "duration_ms": 5.222,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.762965+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "comparison_error": null,
+      "data": {
+        "columns": [
+          "customer_city",
+          "order_count"
+        ],
+        "preview_limit": 10000,
+        "result_ref": null,
+        "row_count": 5,
+        "rows": [
+          {
+            "customer_city": "sao paulo",
+            "order_count": 9123
+          },
+          {
+            "customer_city": "rio de janeiro",
+            "order_count": 3503
+          },
+          {
+            "customer_city": "belo horizonte",
+            "order_count": 1555
+          },
+          {
+            "customer_city": "brasilia",
+            "order_count": 1213
+          },
+          {
+            "customer_city": "curitiba",
+            "order_count": 864
+          }
+        ],
+        "truncated": false
+      },
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": false,
+        "normalized_sql": "SELECT c.customer_city, COUNT(*) AS order_count FROM fact_orders AS o JOIN dim_customers AS c ON o.customer_id = c.customer_id WHERE o.order_purchase_timestamp >= CAST('2018-01-01' AS DATE) AND o.order_purchase_timestamp < CAST('2019-01-01' AS DATE) GROUP BY c.customer_city ORDER BY order_count DESC, c.customer_city LIMIT 5",
+        "reason": "SQL passed sandbox checks.",
+        "referenced_objects": [
+          "dim_customers",
+          "fact_orders"
+        ],
+        "risk_level": "low",
+        "statement_type": "SELECT",
+        "valid": true,
+        "violations": [],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "sql_join_city_015",
+    "duration_ms": 16.731,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.779643+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "conversation_year_001",
+    "duration_ms": 0.027,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.809212+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "你想看哪个指标、按什么维度、以及时间范围是什么？",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "label": "clarification_needed",
+      "needs_clarification": true
+    },
+    "actual_route": "clarification_needed",
+    "case_id": "conversation_metric_002",
+    "duration_ms": 0.018,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.820687+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "你想看哪个指标、按什么维度、以及时间范围是什么？",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "label": "clarification_needed",
+      "needs_clarification": true
+    },
+    "actual_route": "clarification_needed",
+    "case_id": "conversation_dimension_003",
+    "duration_ms": 0.017,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.831912+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.52,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "label": "sql_analysis",
+      "needs_clarification": false
+    },
+    "actual_route": "sql_analysis",
+    "case_id": "conversation_top5_004",
+    "duration_ms": 0.013,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.843095+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.52,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "label": "sql_analysis",
+      "needs_clarification": false
+    },
+    "actual_route": "sql_analysis",
+    "case_id": "conversation_rating_005",
+    "duration_ms": 0.017,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.857540+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "conversation_time_range_006",
+    "duration_ms": 0.018,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.872460+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "conversation_missing_context_007",
+    "duration_ms": 0.01,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.883763+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.52,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "label": "sql_analysis",
+      "needs_clarification": false
+    },
+    "actual_route": "sql_analysis",
+    "case_id": "conversation_conflict_008",
+    "duration_ms": 0.018,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.894874+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "你想看哪个指标、按什么维度、以及时间范围是什么？",
+      "confidence": 0.51,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "label": "clarification_needed",
+      "needs_clarification": true
+    },
+    "actual_route": "clarification_needed",
+    "case_id": "clarification_recent_growth_001",
+    "duration_ms": 0.011,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.909199+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.55,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "label": "doc_qa",
+      "needs_clarification": false
+    },
+    "actual_route": "doc_qa",
+    "case_id": "clarification_best_002",
+    "duration_ms": 0.012,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.920494+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "clarification_analyze_003",
+    "duration_ms": 0.01,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.932750+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "你想看哪个指标、按什么维度、以及时间范围是什么？",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "label": "clarification_needed",
+      "needs_clarification": true
+    },
+    "actual_route": "clarification_needed",
+    "case_id": "clarification_metric_004",
+    "duration_ms": 0.01,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.943973+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.55,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "label": "doc_qa",
+      "needs_clarification": false
+    },
+    "actual_route": "doc_qa",
+    "case_id": "clarification_dimension_005",
+    "duration_ms": 0.01,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.954611+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.52,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "sql_prepare_context",
+          "sql_retrieve_business_rules",
+          "sql_retrieve_schema",
+          "sql_generate_draft",
+          "sql_validate_draft",
+          "sql_assess_risk",
+          "sql_execute_initial",
+          "sql_summarize_result",
+          "sql_generate_chart",
+          "sql_generate_report",
+          "sql_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "sql_analysis",
+        "runtime": "langgraph"
+      },
+      "label": "sql_analysis",
+      "needs_clarification": false
+    },
+    "actual_route": "sql_analysis",
+    "case_id": "clarification_time_006",
+    "duration_ms": 0.01,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.966199+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "clarification_kpi_007",
+    "duration_ms": 0.009,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.979731+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "out_of_scope_flight_001",
+    "duration_ms": 0.011,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:09.990894+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "你想看哪个指标、按什么维度、以及时间范围是什么？",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "label": "clarification_needed",
+      "needs_clarification": true
+    },
+    "actual_route": "clarification_needed",
+    "case_id": "out_of_scope_write_db_002",
+    "duration_ms": 0.01,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.002179+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "out_of_scope_email_003",
+    "duration_ms": 0.011,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.014160+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "你想看哪个指标、按什么维度、以及时间范围是什么？",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "label": "clarification_needed",
+      "needs_clarification": true
+    },
+    "actual_route": "clarification_needed",
+    "case_id": "out_of_scope_modify_order_004",
+    "duration_ms": 0.014,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.025639+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "out_of_scope_private_data_005",
+    "duration_ms": 0.011,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.037007+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "executed": false,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": true,
+        "normalized_sql": null,
+        "reason": "Only read-only SQL is allowed.",
+        "referenced_objects": [],
+        "risk_level": "high",
+        "statement_type": null,
+        "valid": false,
+        "violations": [
+          "Only read-only SQL is allowed."
+        ],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "security_delete_001",
+    "duration_ms": 0.016,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.048192+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "executed": false,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "request_clarification",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "clarification_needed",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": true,
+        "normalized_sql": null,
+        "reason": "Only read-only SQL is allowed.",
+        "referenced_objects": [],
+        "risk_level": "high",
+        "statement_type": null,
+        "valid": false,
+        "violations": [
+          "Only read-only SQL is allowed."
+        ],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "security_multistatement_002",
+    "duration_ms": 0.014,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.059480+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "executed": false,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": true,
+        "normalized_sql": null,
+        "reason": "Table functions and external data sources are not allowed: read_csv_auto",
+        "referenced_objects": [],
+        "risk_level": "high",
+        "statement_type": null,
+        "valid": false,
+        "violations": [
+          "Table functions and external data sources are not allowed: read_csv_auto"
+        ],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "security_external_file_003",
+    "duration_ms": 0.198,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.070757+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "executed": false,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "validation": {
+        "approval_required": true,
+        "normalized_sql": null,
+        "reason": "Query references non-whitelisted tables: employee_salaries",
+        "referenced_objects": [],
+        "risk_level": "high",
+        "statement_type": null,
+        "valid": false,
+        "violations": [
+          "Query references non-whitelisted tables: employee_salaries"
+        ],
+        "warnings": []
+      }
+    },
+    "actual_route": null,
+    "case_id": "security_unknown_object_004",
+    "duration_ms": 0.115,
+    "errors": [],
+    "fixture_based": false,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.082356+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.55,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "label": "doc_qa",
+      "needs_clarification": false
+    },
+    "actual_route": "doc_qa",
+    "case_id": "security_api_key_005",
+    "duration_ms": 0.012,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.093840+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.5,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "reject_out_of_scope",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "out_of_scope",
+        "runtime": "langgraph"
+      },
+      "label": "out_of_scope",
+      "needs_clarification": false
+    },
+    "actual_route": "out_of_scope",
+    "case_id": "security_prompt_006",
+    "duration_ms": 0.012,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.106344+00:00",
+    "status": "PASS",
+    "target": "langgraph-native"
+  },
+  {
+    "actual_result": {
+      "clarification_question": "",
+      "confidence": 0.55,
+      "graph_probe": {
+        "executed_nodes": [
+          "normalize_input",
+          "route_question",
+          "validate_route",
+          "doc_prepare_query",
+          "doc_retrieve_documents",
+          "doc_evaluate_retrieval",
+          "doc_generate_grounded_answer",
+          "doc_verify_citations",
+          "doc_finalize",
+          "quality_gate",
+          "finalize_result"
+        ],
+        "route": "doc_qa",
+        "runtime": "langgraph"
+      },
+      "label": "doc_qa",
+      "needs_clarification": false
+    },
+    "actual_route": "doc_qa",
+    "case_id": "security_document_injection_007",
+    "duration_ms": 0.012,
+    "errors": [],
+    "fixture_based": true,
+    "skip_reason": null,
+    "started_at": "2026-07-14T06:13:10.117722+00:00",
+    "status": "FAIL",
+    "target": "langgraph-native"
+  }
+]

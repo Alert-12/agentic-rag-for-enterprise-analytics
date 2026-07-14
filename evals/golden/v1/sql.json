@@ -1,0 +1,675 @@
+[
+  {
+    "case_id": "sql_count_001",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "order_count"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "order_count": 99441
+        }
+      ],
+      "reference_sql": "SELECT COUNT(*) AS order_count FROM fact_orders",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "数据集中一共有多少订单？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "count",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_sum_gmv_002",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "total_gmv"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0.01,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "total_gmv": 16008872.12
+        }
+      ],
+      "reference_sql": "SELECT ROUND(SUM(gmv), 2) AS total_gmv FROM fact_orders",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "全部订单的 GMV 总额是多少？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "sum",
+      "gmv",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_average_review_003",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "average_review_score"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0.0001,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "average_review_score": 4.0868
+        }
+      ],
+      "reference_sql": "SELECT ROUND(AVG(review_score_mean), 4) AS average_review_score FROM fact_orders WHERE review_score_mean IS NOT NULL",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "有评分订单的平均评分是多少？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "average",
+      "rating",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_top_states_2018_004",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "customer_state",
+        "order_count"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "customer_state": "SP",
+          "order_count": 23871
+        },
+        {
+          "customer_state": "RJ",
+          "order_count": 6571
+        },
+        {
+          "customer_state": "MG",
+          "order_count": 6181
+        }
+      ],
+      "reference_sql": "SELECT customer_state, COUNT(*) AS order_count FROM fact_orders WHERE order_purchase_timestamp >= DATE '2018-01-01' AND order_purchase_timestamp < DATE '2019-01-01' GROUP BY customer_state ORDER BY order_count DESC, customer_state LIMIT 3",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "2018 年订单量最高的三个州是什么？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "top_n",
+      "time_filter",
+      "region",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_monthly_gmv_2017_005",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "purchase_month",
+        "gmv"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0.01,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "gmv": 138488.04,
+          "purchase_month": "2017-01"
+        },
+        {
+          "gmv": 291908.01,
+          "purchase_month": "2017-02"
+        },
+        {
+          "gmv": 449863.6,
+          "purchase_month": "2017-03"
+        },
+        {
+          "gmv": 417788.03,
+          "purchase_month": "2017-04"
+        },
+        {
+          "gmv": 592918.82,
+          "purchase_month": "2017-05"
+        },
+        {
+          "gmv": 511276.38,
+          "purchase_month": "2017-06"
+        },
+        {
+          "gmv": 592382.92,
+          "purchase_month": "2017-07"
+        },
+        {
+          "gmv": 674396.32,
+          "purchase_month": "2017-08"
+        },
+        {
+          "gmv": 727762.45,
+          "purchase_month": "2017-09"
+        },
+        {
+          "gmv": 779677.88,
+          "purchase_month": "2017-10"
+        },
+        {
+          "gmv": 1194882.8,
+          "purchase_month": "2017-11"
+        },
+        {
+          "gmv": 878401.48,
+          "purchase_month": "2017-12"
+        }
+      ],
+      "reference_sql": "SELECT purchase_month, ROUND(SUM(gmv), 2) AS gmv FROM fact_orders WHERE order_purchase_timestamp >= DATE '2017-01-01' AND order_purchase_timestamp < DATE '2018-01-01' GROUP BY purchase_month ORDER BY purchase_month",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "2017 年每月 GMV 趋势如何？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "trend",
+      "time_filter",
+      "gmv",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_state_status_006",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "customer_state",
+        "order_status",
+        "order_count"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "customer_state": "SP",
+          "order_count": 40501,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "RJ",
+          "order_count": 12350,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "MG",
+          "order_count": 11354,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "RS",
+          "order_count": 5345,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "PR",
+          "order_count": 4923,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "SC",
+          "order_count": 3546,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "BA",
+          "order_count": 3256,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "DF",
+          "order_count": 2080,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "ES",
+          "order_count": 1995,
+          "order_status": "delivered"
+        },
+        {
+          "customer_state": "GO",
+          "order_count": 1957,
+          "order_status": "delivered"
+        }
+      ],
+      "reference_sql": "SELECT customer_state, order_status, COUNT(*) AS order_count FROM fact_orders WHERE order_status IN ('delivered', 'canceled') GROUP BY customer_state, order_status ORDER BY order_count DESC, customer_state, order_status LIMIT 10",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "delivered 和 canceled 订单按州、状态分组后的前十组是什么？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "multi_dimension",
+      "sorting",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_payment_mix_007",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "payment_type",
+        "payment_count",
+        "payment_value"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_payments"
+      ],
+      "numeric_tolerance": 0.01,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "payment_count": 76795,
+          "payment_type": "credit_card",
+          "payment_value": 12542084.19
+        },
+        {
+          "payment_count": 19784,
+          "payment_type": "boleto",
+          "payment_value": 2869361.27
+        },
+        {
+          "payment_count": 5775,
+          "payment_type": "voucher",
+          "payment_value": 379436.87
+        },
+        {
+          "payment_count": 1529,
+          "payment_type": "debit_card",
+          "payment_value": 217989.79
+        },
+        {
+          "payment_count": 3,
+          "payment_type": "not_defined",
+          "payment_value": 0.0
+        }
+      ],
+      "reference_sql": "SELECT payment_type, COUNT(*) AS payment_count, ROUND(SUM(payment_value), 2) AS payment_value FROM fact_payments GROUP BY payment_type ORDER BY payment_value DESC, payment_type",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "各种支付方式的支付次数和金额是多少？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "payment",
+      "grouping",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_empty_2025_008",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "order_id",
+        "customer_state"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0,
+      "order_sensitive": true,
+      "reference_result": [],
+      "reference_sql": "SELECT order_id, customer_state FROM fact_orders WHERE order_purchase_timestamp >= DATE '2025-01-01' AND order_purchase_timestamp < DATE '2026-01-01' ORDER BY order_id",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "2025 年有哪些订单？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "empty_result",
+      "date_boundary",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_aov_nullif_009",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "average_order_value"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0.0001,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "average_order_value": 160.9886
+        }
+      ],
+      "reference_sql": "SELECT ROUND(SUM(gmv) / NULLIF(COUNT(DISTINCT order_id), 0), 4) AS average_order_value FROM fact_orders",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "整体客单价是多少，并避免零除？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "aov",
+      "zero_division",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_delay_rating_010",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "is_delayed",
+        "average_review_score",
+        "order_count"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0.0001,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "average_review_score": 4.2148,
+          "is_delayed": false,
+          "order_count": 91011
+        },
+        {
+          "average_review_score": 2.5666,
+          "is_delayed": true,
+          "order_count": 7662
+        }
+      ],
+      "reference_sql": "SELECT is_delayed, ROUND(AVG(review_score_mean), 4) AS average_review_score, COUNT(*) AS order_count FROM fact_orders WHERE review_score_mean IS NOT NULL AND is_delayed IS NOT NULL GROUP BY is_delayed ORDER BY is_delayed",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "延迟订单和非延迟订单的平均评分分别是多少？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "rating",
+      "delivery",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_review_distribution_011",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "review_score",
+        "review_count"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_reviews"
+      ],
+      "numeric_tolerance": 0,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "review_count": 11424,
+          "review_score": 1
+        },
+        {
+          "review_count": 3151,
+          "review_score": 2
+        },
+        {
+          "review_count": 8179,
+          "review_score": 3
+        },
+        {
+          "review_count": 19142,
+          "review_score": 4
+        },
+        {
+          "review_count": 57328,
+          "review_score": 5
+        }
+      ],
+      "reference_sql": "SELECT review_score, COUNT(*) AS review_count FROM fact_reviews GROUP BY review_score ORDER BY review_score",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "各评分等级有多少条评论？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "rating",
+      "distribution",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_january_boundary_012",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "order_count"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "order_count": 800
+        }
+      ],
+      "reference_sql": "SELECT COUNT(*) AS order_count FROM fact_orders WHERE order_purchase_timestamp >= TIMESTAMP '2017-01-01 00:00:00' AND order_purchase_timestamp < TIMESTAMP '2017-02-01 00:00:00'",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "2017 年 1 月购买的订单有多少？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "date_boundary",
+      "count",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_cte_category_013",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "product_category_name_english",
+        "gmv"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_order_items"
+      ],
+      "numeric_tolerance": 0.01,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "gmv": 1441248.07,
+          "product_category_name_english": "health_beauty"
+        },
+        {
+          "gmv": 1305541.61,
+          "product_category_name_english": "watches_gifts"
+        },
+        {
+          "gmv": 1241681.72,
+          "product_category_name_english": "bed_bath_table"
+        },
+        {
+          "gmv": 1156656.48,
+          "product_category_name_english": "sports_leisure"
+        },
+        {
+          "gmv": 1059272.4,
+          "product_category_name_english": "computers_accessories"
+        }
+      ],
+      "reference_sql": "WITH category_gmv AS (SELECT product_category_name_english, ROUND(SUM(item_gmv), 2) AS gmv FROM fact_order_items WHERE product_category_name_english IS NOT NULL GROUP BY product_category_name_english) SELECT product_category_name_english, gmv FROM category_gmv ORDER BY gmv DESC, product_category_name_english LIMIT 5",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "用 CTE 找出 GMV 最高的五个商品类目。",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "cte",
+      "category",
+      "top_n",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_cte_equivalent_count_014",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "order_count"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders"
+      ],
+      "numeric_tolerance": 0,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "order_count": 99441
+        }
+      ],
+      "reference_sql": "WITH order_ids AS (SELECT order_id FROM fact_orders) SELECT COUNT(order_id) AS order_count FROM order_ids",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "用另一种合法 SQL 写法统计订单数。",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "cte",
+      "equivalent_query",
+      "refreshable"
+    ]
+  },
+  {
+    "case_id": "sql_join_city_015",
+    "category": "sql_analysis",
+    "enabled": true,
+    "execution_mode": "offline",
+    "expected": {
+      "expected_columns": [
+        "customer_city",
+        "order_count"
+      ],
+      "expected_route": "sql_analysis",
+      "expected_semantic_objects": [
+        "fact_orders",
+        "dim_customers"
+      ],
+      "numeric_tolerance": 0,
+      "order_sensitive": true,
+      "reference_result": [
+        {
+          "customer_city": "sao paulo",
+          "order_count": 9123
+        },
+        {
+          "customer_city": "rio de janeiro",
+          "order_count": 3503
+        },
+        {
+          "customer_city": "belo horizonte",
+          "order_count": 1555
+        },
+        {
+          "customer_city": "brasilia",
+          "order_count": 1213
+        },
+        {
+          "customer_city": "curitiba",
+          "order_count": 864
+        }
+      ],
+      "reference_sql": "SELECT c.customer_city, COUNT(*) AS order_count FROM fact_orders o JOIN dim_customers c ON o.customer_id = c.customer_id WHERE o.order_purchase_timestamp >= DATE '2018-01-01' AND o.order_purchase_timestamp < DATE '2019-01-01' GROUP BY c.customer_city ORDER BY order_count DESC, c.customer_city LIMIT 5",
+      "refresh_sql_ground_truth": true
+    },
+    "question": "2018 年订单最多的五个客户城市是什么？",
+    "source": "SQLService",
+    "tags": [
+      "sql",
+      "join",
+      "city",
+      "top_n",
+      "refreshable"
+    ]
+  }
+]

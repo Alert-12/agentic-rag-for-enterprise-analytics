@@ -1,378 +1,355 @@
-# Olist Analytics Agent MVP
+# Enterprise Analytics Copilot
 
-这是一个面向 `Olist` 电商数据集的最小可闭环分析智能体原型。
+An AI copilot for enterprise knowledge Q&A and data analysis, powered by `RAG + Agent workflow`.
 
-它的核心目标是把下面这条传统分析流程压缩成一个统一入口：
+This project packages the existing Olist demo dataset into a more general enterprise AI application story. The goal is not to build a heavyweight platform, but to show a practical AI copilot that can:
 
-1. 用户提问
-2. 系统判断问题类型
-3. 检索知识或 schema
-4. 生成回答或 SQL
-5. 安全执行查询
-6. 输出最终结果
+- answer KPI, terminology, and business-rule questions with RAG grounding
+- ingest Markdown, PDF, scanned PDF, and image knowledge with page/source metadata
+- route analytics requests into a Text-to-SQL workflow
+- generate safe read-only SQL, execute it in DuckDB, and summarize results
+- recommend a suitable chart and generate a Markdown data report for analytics answers
+- ask clarifying questions when the user request is too vague
 
-当前项目重点验证两条主链路：
+`Olist` is used here as a public demo dataset that simulates a realistic internal analytics and knowledge-assistant scenario.
 
-- `doc_qa`
-  用于 KPI 定义、术语解释、规则说明、公司背景问答
+## What This Project Demonstrates
 
-- `sql_analysis`
-  用于经营分析问题，例如区域贡献、评分偏低、支付结构、品类表现
+This repo is designed for AI application and AI product interviews. It highlights:
 
-同时还保留一条轻量兜底路由：
+- `LLM routing` for request classification
+- bounded route verification with deterministic fallback and clarification on conflicts
+- multimodal `RAG` for enterprise knowledge grounding
+- `Agent workflow` with tool orchestration
+- `Text-to-SQL` for analytics tasks
+- `SQL safety guardrails` with whitelist and read-only checks
+- `Chart recommendation` and report generation for business-readable outputs
+- `Streamlit demo` for rapid AI product prototyping
 
-- `general`
-  用于闲聊、身份说明和超出范围问题
+## Core User Flows
 
----
+### 1. Knowledge Q&A
 
-## 1. 当前系统在做什么
+Use cases:
 
-你可以把这个项目理解成一个最小版的企业分析智能体。
-
-它不是单纯聊天机器人，也不是单纯 SQL 生成器，而是一个会根据问题选择不同处理方式的系统：
-
-- 概念/定义问题 -> 本地 RAG 检索 + LLM 回答
-- 数据分析问题 -> schema 检索 + Text-to-SQL + SQL sandbox + DuckDB 执行 + LLM 总结
-- 闲聊/身份问题 -> 本地直接回答
-
----
-
-## 2. 项目结构
-
-项目当前只保留 3 层。
-
-### 数据层
-
-数据源只使用 Olist 原始 CSV，本地分析库使用 DuckDB。
-
-原始表：
-
-- `orders`
-- `order_items`
-- `order_payments`
-- `order_reviews`
-- `customers`
-- `products`
-- `sellers`
-- `category_translation`
-
-规范化视图：
-
-- `fact_orders`
-- `fact_order_items`
-- `fact_payments`
-- `fact_reviews`
-- `dim_customers`
-- `dim_products`
-- `dim_sellers`
-
-生成产物位于：
-
-- `data/processed/raw_parquet/`
-- `data/processed/views_parquet/`
-- `data/processed/metadata/schema_catalog.json`
-- `data/processed/analytics.duckdb`
-
-### 知识层
-
-知识库文档位于：
-
-- `knowledge_base/docs/`
-
-当前知识库包括：
-
-- `kpi_handbook.md`
-- `orders_data_dictionary.md`
-- `business_glossary.md`
-- `growth_faq.md`
-- `security_privacy_design.md`
-- `olist_company_overview_for_rag.md`
-- `olist_envios_rules_for_rag.md`
-
-本地 RAG 索引位于：
-
-- `data/processed/rag/doc_index.json`
-
-### Agent 层
-
-Agent 层的核心能力包括：
-
-- `search_docs`
-- `search_schema`
-- `generate_sql`
-- `lint_sql`
-- `run_sql`
-- `summarize_results`
-
-当前问题路由分为：
-
-- `general`
-- `doc_qa`
-- `sql_analysis`
-
----
-
-## 3. 当前运行逻辑
-
-### 路由 1：general
-
-适用于：
-
-- `你是谁`
-- `你好`
-- `你能做什么`
-
-这类问题不会调用 LLM，也不会查数据库，而是本地直接返回系统说明。
-
-### 路由 2：doc_qa
-
-适用于：
-
+- `GMV是什么`
 - `KPI是什么`
-- `GMV是什么意思`
-- `客单价怎么定义`
-- `Olist 是什么公司`
-- `Envios 支持什么物流规则`
+- `Olist Envios 支持上门揽收吗`
 
-执行流程：
+Flow:
 
-1. 本地检索知识库
-2. 读取最相关的文档 chunks
-3. 把问题和 chunks 一起交给千问
-4. 生成自然语言回答
+1. classify the request as `doc_qa`
+2. retrieve relevant text, table, PDF-page, or image chunks from the local knowledge base
+3. pass retrieved context to the LLM
+4. return a grounded answer
 
-当前这条链路已经是“本地向量检索 + LLM 生成”的 RAG 形态。
+### 2. Analytics Agent
 
-### 路由 3：sql_analysis
-
-适用于：
+Use cases:
 
 - `哪些州贡献最高但评分偏低`
 - `不同支付方式的支付金额分布如何`
 - `哪些商品类目销量和GMV最高`
-- `延迟交付是否影响评分`
 
-执行流程：
+Flow:
 
-1. 准备 Olist 数据资产
-2. 初始化 DuckDB
-3. 检索相关文档
-4. 检索 schema metadata
-5. 让千问生成只读 SQL
-6. 用 SQL sandbox 检查 SQL
-7. 在 DuckDB 执行
-8. 让千问生成 business summary
+1. classify the request as `sql_analysis`
+2. retrieve schema and relevant business docs
+3. generate DuckDB SQL with the LLM
+4. run SQL safety checks
+5. execute the query in DuckDB
+6. recommend a chart type and fields based on the result
+7. generate an HTML chart and Markdown data report
+8. summarize the results in business language
 
----
+### 3. Clarification Flow
 
-## 4. 当前保留的主要文件
+Use cases:
 
-### 运行入口
+- `最近增长怎么样`
+- `哪些地方表现不好`
 
-- [run_agent.py](/Users/hao/Desktop/RAGAgent/run_agent.py)
-  命令行主入口，最适合直接演示
+Flow:
 
-- [testApi.py](/Users/hao/Desktop/RAGAgent/testApi.py)
-  用来验证千问 API 是否连通
+1. classify the request as `clarification_needed`
+2. return a follow-up question instead of forcing SQL generation
 
-### 核心代码
+This keeps the demo product-oriented instead of blindly answering vague requests.
 
-- [src/config.py](/Users/hao/Desktop/RAGAgent/src/config.py)
-  配置读取与路径解析
+## System Routes
 
-- [src/agents/analytics_agent.py](/Users/hao/Desktop/RAGAgent/src/agents/analytics_agent.py)
-  问题路由、RAG 问答、SQL 分析主逻辑
+The app routes user requests into five modes:
 
-- [src/llm/qwen_client.py](/Users/hao/Desktop/RAGAgent/src/llm/qwen_client.py)
-  千问 API 调用封装
+- `general`
+- `doc_qa`
+- `sql_analysis`
+- `clarification_needed`
+- `out_of_scope`
 
-- [src/prompts/system_prompts.py](/Users/hao/Desktop/RAGAgent/src/prompts/system_prompts.py)
-  文档问答、SQL 生成、结果总结的系统提示词
+The router does not retry indefinitely. A high-confidence route that passes
+deterministic validation is accepted directly. Low-confidence or rule-invalid
+decisions receive one independent verifier pass. Verifier failures fall back to
+deterministic routing; unresolved disagreement returns a clarification question
+instead of entering document retrieval or SQL execution.
 
-- [src/data/prepare_olist_assets.py](/Users/hao/Desktop/RAGAgent/src/data/prepare_olist_assets.py)
-  Olist 数据准备、parquet 输出、metadata 生成
+## Architecture
 
-- [src/sql/duckdb_manager.py](/Users/hao/Desktop/RAGAgent/src/sql/duckdb_manager.py)
-  DuckDB 初始化和视图注册
+The project keeps a simple three-layer structure.
 
-- [src/sql/sandbox.py](/Users/hao/Desktop/RAGAgent/src/sql/sandbox.py)
-  SQL 安全检查和只读执行
+### Data Layer
 
-- [src/rag/doc_index.py](/Users/hao/Desktop/RAGAgent/src/rag/doc_index.py)
-  文档切块、本地向量索引构建与检索
+- Olist raw CSV files
+- processed parquet outputs
+- local DuckDB analytics database
+- schema metadata catalog
 
-- [src/rag/build_doc_index.py](/Users/hao/Desktop/RAGAgent/src/rag/build_doc_index.py)
-  手动重建 RAG 索引入口
+Key outputs:
 
-- [src/rag/schema_registry.py](/Users/hao/Desktop/RAGAgent/src/rag/schema_registry.py)
-  schema metadata 读取与 schema 检索
+- `data/processed/analytics.duckdb`
+- `data/processed/raw_parquet/`
+- `data/processed/views_parquet/`
+- `data/processed/metadata/schema_catalog.json`
 
-### 当前建议保留的 notebook
+### Knowledge Layer
 
-- [notebooks/03_agent_workflow_demo.ipynb](/Users/hao/Desktop/RAGAgent/notebooks/03_agent_workflow_demo.ipynb)
-  用来展示完整 Agent 工作流
+- Markdown, text-based PDF, and captioned image knowledge under `knowledge_base/docs/`
+- local RAG index files
 
-- [notebooks/04_build_vector_rag_index.ipynb](/Users/hao/Desktop/RAGAgent/notebooks/04_build_vector_rag_index.ipynb)
-  用来展示本地 RAG 向量索引构建过程
+Key outputs:
 
-### 项目说明文档
+- `data/processed/rag/chunks.json`
+- `data/processed/rag/doc_chunks.faiss`
 
-- [docs/project_report.md](/Users/hao/Desktop/RAGAgent/docs/project_report.md)
-  完整项目总结
+Supported knowledge files:
 
-- [docs/interview_qa.md](/Users/hao/Desktop/RAGAgent/docs/interview_qa.md)
-  面试答题卡
+| Format | Ingestion behavior | Preserved metadata |
+| --- | --- | --- |
+| `.md` | Split by Markdown section, then by semantic text boundaries | source, title, section |
+| `.pdf` | Extract native text and tables; render low-text pages for OCR/vision | source, page, bounding box, rendered page path |
+| `.png`, `.jpg`, `.jpeg`, `.webp`, `.tif`, `.tiff` | Read a sidecar, local OCR, or optional vision description | source, dimensions, image path, extraction method |
 
-- [docs/demo_script.md](/Users/hao/Desktop/RAGAgent/docs/demo_script.md)
-  3 到 5 分钟演示脚本
+For an image such as `sales_chart.png`, add either `sales_chart.caption.txt`
+or `sales_chart.ocr.txt` beside it. The sidecar text becomes the searchable
+representation while the original image path is retained in retrieval results.
+Scanned PDF pages are marked with `requires_ocr` metadata; automatic OCR and
+vision-model captioning use a bounded enrichment pipeline:
 
----
+1. render low-text PDF pages to PNG with Poppler or pypdfium2
+2. use local Tesseract when it is installed
+3. optionally call Qwen-VL for OCR plus a factual visual description
+4. preserve the rendered page and mark unresolved pages for human review
 
-## 5. 已归档内容
+Vision calls are disabled by default to prevent unexpected API costs. Enable them with:
 
-旧版 notebook、早期方案文档和辅助材料已经移动到：
+```env
+RAG_ENABLE_VISION=true
+QWEN_VISION_API_KEY=your_dashscope_api_key
+QWEN_VISION_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+QWEN_VISION_MODEL=qwen-vl-plus
+```
 
-- `archive/legacy_notebooks/`
-- `archive/legacy_docs/`
-- `archive/assets/`
+The OpenAI-compatible Qwen-VL request uses a Base64 Data URL for local images.
+Results are cached by image hash, model, and prompt version under the RAG assets
+directory. File size, PDF page count, render DPI, input pixels, and native-text
+threshold are configurable in `.env.example`. If OCR and vision are both
+unavailable, the page is retained as a searchable placeholder and marked
+`requires_human_review`; it is not silently discarded.
 
-这些内容不参与当前主链路运行，但仍保留作参考。
+Local OCR is optional. Install Tesseract plus the languages configured by
+`RAG_OCR_LANGUAGES` to use it. PDF rendering uses Poppler when a working
+`pdftoppm` is available and otherwise falls back to `pypdfium2`.
 
----
+Build or rebuild the FAISS index after adding knowledge files:
 
-## 6. 环境配置
+```bash
+python -m src.rag.build_doc_index
+```
 
-建议在虚拟环境中运行：
+The vector retriever also checks the source fingerprint, embedding model,
+chunking configuration, ingestion configuration, and index schema version. It
+automatically rebuilds a stale index on the next retrieval.
+
+### Retrieval Evaluation
+
+To evaluate retrieval:
+
+```bash
+python -m src.rag.evaluate_retrieval \
+  --dataset tests/rag_eval_questions.json \
+  --mode both \
+  --top-k 3 \
+  --output data/processed/rag/evaluation/latest_eval.json
+```
+
+Multimodal datasets can specify `expected_sources`, `expected_pages`,
+`expected_modalities`, `expected_block_types`, and `should_retrieve`. An example
+schema is available at `tests/rag_multimodal_eval_questions.example.json`. Pass
+`--min-score` to measure abstention accuracy on unsupported questions.
+
+Reported metrics include document/page/modality/block-type `Hit@1` and `Hit@K`,
+MRR, and abstention accuracy. The current 27-question text baseline reaches
+`88.89% document Hit@1`, `96.30% document Hit@3`, and `91.98% MRR` with the
+embedding + FAISS retriever. Page and modality metrics become meaningful after
+real PDF/image cases are added to the evaluation dataset.
+
+### Agent Layer
+
+The agent is implemented as an `LLM based workflow agent with tool orchestration`.
+
+Main actions:
+
+- understand user intent
+- choose doc retrieval or analytics workflow
+- retrieve documents and schema
+- generate safe read-only SQL
+- execute queries
+- recommend charts and generate analysis reports
+- summarize results
+- ask for clarification when needed
+
+## Tech Stack
+
+- Python
+- Streamlit
+- DuckDB
+- OpenAI-compatible Qwen API
+- FAISS
+- Pandas
+- SQLGlot
+
+## Demo Entry Points
+
+### Web Demo
 
 ```bash
 cd /Users/hao/Desktop/RAGAgent
 source .venv/bin/activate
-pip install -r requirements.txt
+python3 -m pip install -r requirements.txt
+python3 -m streamlit run app.py
 ```
 
-将 [`.env.example`](/Users/hao/Desktop/RAGAgent/.env.example) 复制为 [`.env`](/Users/hao/Desktop/RAGAgent/.env)，并至少配置：
+### CLI Demo
+
+```bash
+cd /Users/hao/Desktop/RAGAgent
+source .venv/bin/activate
+python3 run_agent.py
+```
+
+## Environment Setup
+
+Copy `.env.example` to `.env` and configure at least:
 
 ```env
 QWEN_API_KEY=your_dashscope_api_key
 QWEN_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
 QWEN_MODEL=qwen-plus
+QWEN_EMBEDDING_API_KEY=your_dashscope_embedding_key
+QWEN_EMBEDDING_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+QWEN_EMBEDDING_MODEL=text-embedding-v4
+EMBEDDING_BATCH_SIZE=8
+QWEN_VISION_API_KEY=your_dashscope_api_key
+QWEN_VISION_BASE_URL=https://dashscope.aliyuncs.com/compatible-mode/v1
+QWEN_VISION_MODEL=qwen-vl-plus
 QWEN_ENABLE_THINKING=false
 QWEN_TIMEOUT_SECONDS=60
 OLIST_DATA_DIR=./data
 PROCESSED_DATA_DIR=./data/processed
 DOCS_DIR=./knowledge_base/docs
 RAG_INDEX_DIR=./data/processed/rag
+RAG_ASSETS_DIR=./data/processed/rag/assets
+RAG_CHUNK_SIZE=800
+RAG_CHUNK_OVERLAP=120
+RAG_ENABLE_VISION=false
+RAG_PDF_RENDER_DPI=144
+RAG_PDF_TEXT_THRESHOLD=40
+RAG_MAX_PDF_PAGES=100
+RAG_MAX_IMAGE_BYTES=20971520
+RAG_VISION_MAX_PIXELS=2621440
+RAG_OCR_LANGUAGES=chi_sim+eng
 ```
 
----
+`QWEN_VISION_API_KEY` can be omitted when it is the same as `QWEN_API_KEY`.
 
-## 7. 如何运行
+## Tests
 
-### 步骤 1：验证模型连通
+Run the complete test suite without making paid model calls:
 
 ```bash
-python3 testApi.py
+python -m unittest discover -s tests -v
 ```
 
-### 步骤 2：如果你改了知识库文档，先重建索引
+The tests cover route verification and fallback, SQL sandboxing and repair,
+conversation memory, multimodal ingestion, OCR/vision caching and fallback, PDF
+page rendering, retrieval metrics, and generated analysis artifacts.
 
-```bash
-python3 -m src.rag.build_doc_index
-```
+## Current Limitations
 
-### 步骤 3：运行完整 Agent
+- Tesseract is a system dependency and is not installed by `requirements.txt`.
+- Qwen-VL enrichment is opt-in because it can add latency and API cost.
+- OCR and visual descriptions should be sampled for human review before using
+  them in high-stakes workflows.
+- The bundled baseline is primarily text-based; production-quality multimodal
+  evaluation requires representative PDF/image questions and negative cases.
 
-```bash
-python3 run_agent.py
-```
+## Suggested Demo Questions
 
-系统会自动：
-
-1. 准备 Olist 结构化数据
-2. 初始化 DuckDB
-3. 判断问题类型
-4. 执行 `general` / `doc_qa` / `sql_analysis`
-
----
-
-## 8. 推荐演示问题
-
-### 文档问答
+Recommended questions for interviews and demos:
 
 - `GMV是什么`
 - `KPI是什么`
-- `客单价怎么定义`
 - `Olist 是什么公司`
-- `Envios 支持什么物流规则`
-
-### 数据分析
-
+- `Envios 支持上门揽收吗`
 - `哪些州贡献最高但评分偏低`
 - `不同支付方式的支付金额分布如何`
-- `哪些商品类目销量和GMV最高`
-- `延迟交付是否影响评分`
+- `最近增长怎么样`
+- `帮我订机票`
 
-### 不建议现场演示的问题
+These cover:
 
-- `最近30天...`
-- `本月...`
-- `上周...`
+- RAG document QA
+- analytics agent workflow
+- clarification handling
+- out-of-scope rejection
 
-因为 Olist 是历史数据集，和当前真实日期不一致，容易得到空结果。
+## Why This Works Well As a Resume Project
 
----
+This project is intentionally scoped as an AI application demo rather than a heavy infra system.
 
-## 9. 当前系统的设计原则
+It is a good resume artifact because it shows:
 
-这个项目不是“所有问题都交给大模型”，而是做了分工：
+- product framing for a realistic enterprise use case
+- practical use of modern LLM patterns
+- understanding of RAG and agent workflows
+- awareness of AI safety and grounding
+- the ability to turn a technical system into a clear, demoable product
 
-- 能本地稳定完成的，就本地做
-- 需要自然语言生成、SQL 生成和结果解释的，再交给 LLM
+## Resume Bullet Drafts
 
-对应关系如下：
+- Designed and built an `Enterprise Analytics Copilot` using `RAG + Agent workflow`, supporting enterprise knowledge Q&A, business-rule retrieval, and natural-language analytics.
+- Implemented an LLM-driven workflow that routes user requests into document QA, Text-to-SQL analysis, clarification, or refusal paths, improving controllability and product UX.
+- Built a safe analytics chain with schema retrieval, read-only SQL generation, SQL guardrails, DuckDB execution, and business-summary generation in a Streamlit demo.
+- Used a public ecommerce dataset and private-style knowledge documents to simulate a realistic internal AI copilot scenario for enterprise analytics.
 
-- `general`
-  本地直接回答
+## Demo and Interview Materials
 
-- `doc_qa`
-  本地检索 + LLM 回答
+Useful supporting docs:
 
-- `sql_analysis`
-  本地检索/执行/安全控制 + LLM 生成/总结
+- [Demo Script](/Users/hao/Desktop/RAGAgent/docs/demo_script.md)
+- [Resume Project Brief](/Users/hao/Desktop/RAGAgent/docs/resume_project_brief.md)
+- [Interview QA](/Users/hao/Desktop/RAGAgent/docs/interview_qa.md)
 
-这样设计的原因是：
+## Current Scope
 
-- 降低成本
-- 提高速度
-- 提高稳定性
-- 提高安全性
+This version is intentionally focused on:
 
----
+- clear AI product storytelling
+- stable demo flows
+- RAG + Agent workflow explanation
+- interview-ready presentation
 
-## 10. 当前已验证能力
+It does not try to be:
 
-下面这些能力已经本地验证通过：
-
-- Olist 数据准备
-- DuckDB 初始化
-- schema 检索
-- 文档向量索引构建
-- 本地 RAG 检索
-- SQL sandbox 检查
-- SQL 执行
-- `general` / `doc_qa` / `sql_analysis` 三类路由
-
-依赖千问 API 的部分需要你本地带真实 key 继续验证：
-
-- 文档问答最终回答
-- SQL 生成
-- 结果总结
-
----
-
-## 11. 一句话总结
-
-这个项目最核心的价值是：
-
-**把“查文档、找字段、写 SQL、解释结果”这条传统分析流程，压缩成一个最小可运行的 AI 分析闭环。**
+- a production-grade multi-agent platform
+- a large-scale retrieval infra project
+- a full enterprise permission or observability system

@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 
 import pandas as pd
@@ -206,7 +207,10 @@ def _business_questions(table_name: str) -> list[str]:
 def _write_parquet_tables(tables: dict[str, pd.DataFrame], base_dir: Path) -> None:
     base_dir.mkdir(parents=True, exist_ok=True)
     for table_name, df in tables.items():
-        df.to_parquet(base_dir / f"{table_name}.parquet", index=False)
+        output_path = base_dir / f"{table_name}.parquet"
+        temp_path = base_dir / f".{table_name}.{os.getpid()}.tmp.parquet"
+        df.to_parquet(temp_path, index=False)
+        temp_path.replace(output_path)
 
 
 def _build_schema_catalog(

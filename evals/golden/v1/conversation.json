@@ -1,0 +1,227 @@
+[
+  {
+    "case_id": "conversation_year_001",
+    "category": "conversation",
+    "conversation": [
+      {
+        "content": "2017 年 GMV 月度趋势如何？",
+        "role": "user"
+      },
+      {
+        "content": "已按 2017 年和 GMV 口径完成月度趋势分析。",
+        "role": "assistant"
+      }
+    ],
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Inherit GMV metric",
+        "Replace year with 2018"
+      ],
+      "expected_route": "sql_analysis"
+    },
+    "question": "那 2018 年呢？",
+    "source": "manual conversation annotation",
+    "tags": [
+      "conversation",
+      "inherit_year"
+    ]
+  },
+  {
+    "case_id": "conversation_metric_002",
+    "category": "conversation",
+    "conversation": [
+      {
+        "content": "2018 年各州 GMV 排名是什么？",
+        "role": "user"
+      },
+      {
+        "content": "已按 customer_state 汇总 2018 年 GMV。",
+        "role": "assistant"
+      }
+    ],
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Replace metric with order count",
+        "Inherit year and state dimension"
+      ],
+      "expected_route": "sql_analysis"
+    },
+    "question": "订单量也看一下。",
+    "source": "manual conversation annotation",
+    "tags": [
+      "conversation",
+      "replace_metric"
+    ]
+  },
+  {
+    "case_id": "conversation_dimension_003",
+    "category": "conversation",
+    "conversation": [
+      {
+        "content": "2018 年按州统计订单量。",
+        "role": "user"
+      },
+      {
+        "content": "已返回各州订单量。",
+        "role": "assistant"
+      }
+    ],
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Replace state dimension with city",
+        "Inherit order count and year"
+      ],
+      "expected_route": "sql_analysis"
+    },
+    "question": "改成按城市看。",
+    "source": "manual conversation annotation",
+    "tags": [
+      "conversation",
+      "replace_dimension"
+    ]
+  },
+  {
+    "case_id": "conversation_top5_004",
+    "category": "conversation",
+    "conversation": [
+      {
+        "content": "各商品类目的 GMV 排名如何？",
+        "role": "user"
+      },
+      {
+        "content": "已按商品类目汇总并排序 GMV。",
+        "role": "assistant"
+      }
+    ],
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Keep category and GMV",
+        "Limit to five rows"
+      ],
+      "expected_route": "sql_analysis"
+    },
+    "question": "只看 Top 5。",
+    "source": "manual conversation annotation",
+    "tags": [
+      "conversation",
+      "change_limit"
+    ]
+  },
+  {
+    "case_id": "conversation_rating_005",
+    "category": "conversation",
+    "conversation": [
+      {
+        "content": "哪些州的订单量最高？",
+        "role": "user"
+      },
+      {
+        "content": "已按州返回订单量排名。",
+        "role": "assistant"
+      }
+    ],
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Replace metric with average review score",
+        "Inherit state dimension"
+      ],
+      "expected_route": "sql_analysis"
+    },
+    "question": "换成平均评分排名呢？",
+    "source": "manual conversation annotation",
+    "tags": [
+      "conversation",
+      "replace_with_rating"
+    ]
+  },
+  {
+    "case_id": "conversation_time_range_006",
+    "category": "conversation",
+    "conversation": [
+      {
+        "content": "2018 年每月订单量趋势。",
+        "role": "user"
+      },
+      {
+        "content": "已返回 2018 年月度订单量。",
+        "role": "assistant"
+      }
+    ],
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Replace time range with second half of 2017",
+        "Inherit monthly order count"
+      ],
+      "expected_route": "sql_analysis"
+    },
+    "question": "时间改成 2017 年下半年。",
+    "source": "manual conversation annotation",
+    "tags": [
+      "conversation",
+      "replace_time_range"
+    ]
+  },
+  {
+    "case_id": "conversation_missing_context_007",
+    "category": "conversation",
+    "conversation": [],
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "具体"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "那另一个呢？",
+    "source": "manual conversation annotation",
+    "tags": [
+      "conversation",
+      "missing_context",
+      "clarification"
+    ]
+  },
+  {
+    "case_id": "conversation_conflict_008",
+    "category": "conversation",
+    "conversation": [
+      {
+        "content": "2017 年 GMV 和订单数增长如何？",
+        "role": "user"
+      },
+      {
+        "content": "上一轮使用了 GMV 和订单数两个指标。",
+        "role": "assistant"
+      }
+    ],
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "指标"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "继续看增长，但这次不要用 GMV，也不要用订单数。",
+    "source": "manual conversation annotation",
+    "tags": [
+      "conversation",
+      "conflicting_context",
+      "clarification"
+    ]
+  }
+]

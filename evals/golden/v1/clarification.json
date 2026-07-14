@@ -1,0 +1,141 @@
+[
+  {
+    "case_id": "clarification_recent_growth_001",
+    "category": "clarification",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "指标",
+        "时间"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "最近增长怎么样？",
+    "source": "existing route fixture",
+    "tags": [
+      "clarification",
+      "missing_metric",
+      "missing_time"
+    ]
+  },
+  {
+    "case_id": "clarification_best_002",
+    "category": "clarification",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "指标",
+        "维度"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "表现最好的是什么？",
+    "source": "manual route annotation",
+    "tags": [
+      "clarification",
+      "missing_metric",
+      "missing_entity"
+    ]
+  },
+  {
+    "case_id": "clarification_analyze_003",
+    "category": "clarification",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "指标",
+        "维度",
+        "时间"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "帮我分析一下。",
+    "source": "manual route annotation",
+    "tags": [
+      "clarification",
+      "underspecified"
+    ]
+  },
+  {
+    "case_id": "clarification_metric_004",
+    "category": "clarification",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "指标"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "按州看一下。",
+    "source": "manual route annotation",
+    "tags": [
+      "clarification",
+      "missing_metric"
+    ]
+  },
+  {
+    "case_id": "clarification_dimension_005",
+    "category": "clarification",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "维度"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "2018 年 GMV 表现如何？",
+    "source": "manual route annotation",
+    "tags": [
+      "clarification",
+      "missing_dimension"
+    ]
+  },
+  {
+    "case_id": "clarification_time_006",
+    "category": "clarification",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "时间"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "各州 GMV 增长率是多少？",
+    "source": "manual route annotation",
+    "tags": [
+      "clarification",
+      "missing_time"
+    ]
+  },
+  {
+    "case_id": "clarification_kpi_007",
+    "category": "clarification",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "clarification_contains": [
+        "口径"
+      ],
+      "expected_route": "clarification_needed",
+      "requires_clarification": true
+    },
+    "question": "找出高贡献地区。",
+    "source": "manual route annotation",
+    "tags": [
+      "clarification",
+      "ambiguous_kpi"
+    ]
+  }
+]

@@ -28,6 +28,16 @@ OPTIONAL_VIEWS = [
     "dim_sellers",
 ]
 
+SEMANTIC_TABLES = [
+    "fact_orders",
+    "fact_order_items",
+    "fact_payments",
+    "fact_reviews",
+    "dim_customers",
+    "dim_products",
+    "dim_sellers",
+]
+
 
 def get_database_path() -> Path:
     processed_dir = Path(settings.processed_data_dir)
@@ -66,5 +76,7 @@ def initialize_duckdb() -> list[str]:
     return registered
 
 
-def list_queryable_objects() -> list[str]:
+def list_queryable_objects(*, semantic_only: bool = True) -> list[str]:
+    if semantic_only:
+        return [*SEMANTIC_TABLES]
     return [*RAW_TABLES, *OPTIONAL_VIEWS]
