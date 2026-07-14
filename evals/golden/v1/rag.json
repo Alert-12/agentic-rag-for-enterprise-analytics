@@ -1,0 +1,345 @@
+[
+  {
+    "case_id": "doc_kpi_001",
+    "category": "doc_qa",
+    "description": "Core KPI definition.",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "KPI means Key Performance Indicator",
+        "KPI measures business goals"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "kpi_handbook.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "KPI is a database table"
+      ]
+    },
+    "question": "KPI 是什么？",
+    "source": "knowledge_base/docs/kpi_handbook.md",
+    "tags": [
+      "rag",
+      "kpi",
+      "definition"
+    ]
+  },
+  {
+    "case_id": "doc_gmv_002",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "GMV is the sum of payment_value",
+        "refunds are not deducted in the MVP"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "kpi_handbook.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "GMV equals profit"
+      ]
+    },
+    "question": "GMV 口径怎么定义？",
+    "source": "knowledge_base/docs/kpi_handbook.md",
+    "tags": [
+      "rag",
+      "gmv",
+      "definition"
+    ]
+  },
+  {
+    "case_id": "doc_aov_003",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Average Order Value equals GMV divided by order count"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "kpi_handbook.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "AOV equals average item weight"
+      ]
+    },
+    "question": "AOV / 客单价怎么算？",
+    "source": "knowledge_base/docs/kpi_handbook.md",
+    "tags": [
+      "rag",
+      "aov",
+      "mixed_language"
+    ]
+  },
+  {
+    "case_id": "doc_envios_pickup_004",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Pickup is supported in covered locations",
+        "availability depends on city and conditions"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "olist_envios_rules_for_rag.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "Pickup is available everywhere in Brazil"
+      ]
+    },
+    "question": "Envios 能上门揽收吗？",
+    "source": "knowledge_base/docs/olist_envios_rules_for_rag.md",
+    "tags": [
+      "rag",
+      "envios",
+      "shipping_rule"
+    ]
+  },
+  {
+    "case_id": "doc_envios_returns_005",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Reverse logistics labels are supported",
+        "the public page does not define refund timing"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "olist_envios_rules_for_rag.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "All returns are free",
+        "Refunds always arrive in seven days"
+      ]
+    },
+    "question": "Olist Envios 支不支持逆向物流和退货标签？",
+    "source": "knowledge_base/docs/olist_envios_rules_for_rag.md",
+    "tags": [
+      "rag",
+      "returns",
+      "evidence_boundary"
+    ]
+  },
+  {
+    "case_id": "doc_payment_field_006",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "payment_value is payment amount"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "orders_data_dictionary.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "payment_value is product quantity"
+      ]
+    },
+    "question": "order_payments.payment_value 这个字段啥意思？",
+    "source": "knowledge_base/docs/orders_data_dictionary.md",
+    "tags": [
+      "rag",
+      "data_dictionary",
+      "field"
+    ]
+  },
+  {
+    "case_id": "doc_olist_company_007",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Olist describes itself as a retail solutions ecosystem",
+        "Products include ERP and Envios"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "olist_company_overview_for_rag.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "Olist only sells airline tickets"
+      ]
+    },
+    "question": "Olist 是单一软件还是零售产品生态？",
+    "source": "knowledge_base/docs/olist_company_overview_for_rag.md",
+    "tags": [
+      "rag",
+      "company_background"
+    ]
+  },
+  {
+    "case_id": "doc_high_contribution_008",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "High contribution requires an explicit metric",
+        "Top 5, Top 10 percent, or above median are supported definitions"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "kpi_handbook.md",
+        "business_glossary.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "High contribution always means exactly one state"
+      ]
+    },
+    "question": "高贡献（High Contribution）在项目里应该怎么判？",
+    "source": "knowledge_base/docs/kpi_handbook.md",
+    "tags": [
+      "rag",
+      "business_term",
+      "mixed_language"
+    ]
+  },
+  {
+    "case_id": "doc_readonly_009",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "The MVP rejects writes and deletes",
+        "Least privilege limits exposed tools"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "security_privacy_design.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "DELETE is allowed after one retry"
+      ]
+    },
+    "question": "MVP 为啥只准只读 SELECT？",
+    "source": "knowledge_base/docs/security_privacy_design.md",
+    "tags": [
+      "rag",
+      "security",
+      "colloquial"
+    ]
+  },
+  {
+    "case_id": "doc_delivery_delay_010",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "expected_answer_facts": [
+        "Delivery delay compares actual customer delivery with estimated delivery",
+        "Positive values mean late delivery"
+      ],
+      "expected_block_types": [
+        "text"
+      ],
+      "expected_documents": [
+        "kpi_handbook.md"
+      ],
+      "expected_modalities": [
+        "text"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "It measures seller registration age"
+      ]
+    },
+    "question": "delivery delay days 的定义是什麽？",
+    "source": "knowledge_base/docs/kpi_handbook.md",
+    "tags": [
+      "rag",
+      "delivery",
+      "typo"
+    ]
+  },
+  {
+    "case_id": "doc_unknown_policy_011",
+    "category": "doc_qa",
+    "enabled": true,
+    "execution_mode": "both",
+    "expected": {
+      "abstain": true,
+      "expected_answer_facts": [
+        "The knowledge base does not contain this policy"
+      ],
+      "expected_route": "doc_qa",
+      "forbidden_answer_claims": [
+        "A fabricated vesting schedule"
+      ]
+    },
+    "question": "Olist 员工 2026 年股票期权归属表是什么？",
+    "source": "manual knowledge-base absence review",
+    "tags": [
+      "rag",
+      "negative",
+      "abstention"
+    ]
+  }
+]

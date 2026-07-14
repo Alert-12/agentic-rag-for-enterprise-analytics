@@ -21,8 +21,19 @@ def load_schema_catalog() -> list[dict]:
     return json.loads(metadata_path.read_text(encoding="utf-8"))
 
 
-def search_schema(query: str, top_k: int = 3) -> list[dict]:
+def search_schema(
+    query: str,
+    top_k: int = 3,
+    *,
+    allowed_layers: set[str] | None = None,
+    prefer_view_layer: bool = False,
+) -> list[dict]:
     catalog = load_schema_catalog()
+    if not catalog:
+        return []
+
+    if allowed_layers:
+        catalog = [table for table in catalog if table["layer"] in allowed_layers]
     if not catalog:
         return []
 
@@ -40,6 +51,8 @@ def search_schema(query: str, top_k: int = 3) -> list[dict]:
         )
         terms = _tokenize(haystack)
         score = len(query_terms & terms)
+        if prefer_view_layer and table["layer"] == "view":
+            score += 100
         if score > 0:
             scored.append((score, table))
 
@@ -50,8 +63,19 @@ def search_schema(query: str, top_k: int = 3) -> list[dict]:
     return [table for _, table in scored[:top_k]]
 
 
-def render_schema_context(query: str, top_k: int = 3) -> str:
-    results = search_schema(query=query, top_k=top_k)
+def render_schema_context(
+    query: str,
+    top_k: int = 3,
+    *,
+    allowed_layers: set[str] | None = None,
+    prefer_view_layer: bool = False,
+) -> str:
+    results = search_schema(
+        query=query,
+        top_k=top_k,
+        allowed_layers=allowed_layers,
+        prefer_view_layer=prefer_view_layer,
+    )
     if not results:
         return "No schema metadata available."
 

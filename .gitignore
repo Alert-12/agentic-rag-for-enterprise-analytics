@@ -7,3 +7,4 @@ data/processed/
 .ipynb_checkpoints/
 .pytest_cache/
 *.log
+outputs/

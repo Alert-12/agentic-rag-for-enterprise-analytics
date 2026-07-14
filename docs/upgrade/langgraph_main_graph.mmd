@@ -1,0 +1,89 @@
+---
+config:
+  flowchart:
+    curve: linear
+---
+graph TD;
+	__start__([<p>__start__</p>]):::first
+	normalize_input(normalize_input)
+	route_question(route_question)
+	validate_route(validate_route)
+	answer_general(answer_general)
+	request_clarification(request_clarification)
+	reject_out_of_scope(reject_out_of_scope)
+	quality_gate(quality_gate)
+	finalize_result(finalize_result)
+	__end__([<p>__end__</p>]):::last
+	__start__ --> normalize_input;
+	answer_general --> quality_gate;
+	doc_qa_subgraph\3adoc_finalize --> quality_gate;
+	normalize_input --> route_question;
+	quality_gate --> finalize_result;
+	reject_out_of_scope --> quality_gate;
+	request_clarification --> quality_gate;
+	route_question --> validate_route;
+	sql_analysis_subgraph\3asql_finalize --> quality_gate;
+	validate_route -. &nbsp;general&nbsp; .-> answer_general;
+	validate_route -. &nbsp;doc_qa&nbsp; .-> doc_qa_subgraph\3adoc_prepare_query;
+	validate_route -. &nbsp;out_of_scope&nbsp; .-> reject_out_of_scope;
+	validate_route -. &nbsp;clarification_needed&nbsp; .-> request_clarification;
+	validate_route -. &nbsp;sql_analysis&nbsp; .-> sql_analysis_subgraph\3asql_prepare_context;
+	finalize_result --> __end__;
+	subgraph doc_qa_subgraph
+	doc_qa_subgraph\3adoc_prepare_query(doc_prepare_query)
+	doc_qa_subgraph\3adoc_retrieve_documents(doc_retrieve_documents)
+	doc_qa_subgraph\3adoc_evaluate_retrieval(doc_evaluate_retrieval)
+	doc_qa_subgraph\3adoc_generate_grounded_answer(doc_generate_grounded_answer)
+	doc_qa_subgraph\3adoc_abstain(doc_abstain)
+	doc_qa_subgraph\3adoc_verify_citations(doc_verify_citations)
+	doc_qa_subgraph\3adoc_finalize(doc_finalize)
+	doc_qa_subgraph\3adoc_abstain --> doc_qa_subgraph\3adoc_finalize;
+	doc_qa_subgraph\3adoc_evaluate_retrieval -. &nbsp;abstain&nbsp; .-> doc_qa_subgraph\3adoc_abstain;
+	doc_qa_subgraph\3adoc_evaluate_retrieval -. &nbsp;generate&nbsp; .-> doc_qa_subgraph\3adoc_generate_grounded_answer;
+	doc_qa_subgraph\3adoc_generate_grounded_answer --> doc_qa_subgraph\3adoc_verify_citations;
+	doc_qa_subgraph\3adoc_prepare_query --> doc_qa_subgraph\3adoc_retrieve_documents;
+	doc_qa_subgraph\3adoc_retrieve_documents --> doc_qa_subgraph\3adoc_evaluate_retrieval;
+	doc_qa_subgraph\3adoc_verify_citations --> doc_qa_subgraph\3adoc_finalize;
+	end
+	subgraph sql_analysis_subgraph
+	sql_analysis_subgraph\3asql_prepare_context(sql_prepare_context)
+	sql_analysis_subgraph\3asql_retrieve_business_rules(sql_retrieve_business_rules)
+	sql_analysis_subgraph\3asql_retrieve_schema(sql_retrieve_schema)
+	sql_analysis_subgraph\3asql_generate_draft(sql_generate_draft)
+	sql_analysis_subgraph\3asql_validate_draft(sql_validate_draft)
+	sql_analysis_subgraph\3asql_assess_risk(sql_assess_risk)
+	sql_analysis_subgraph\3asql_execute_initial(sql_execute_initial)
+	sql_analysis_subgraph\3asql_repair_once(sql_repair_once)
+	sql_analysis_subgraph\3asql_revalidate_repair(sql_revalidate_repair)
+	sql_analysis_subgraph\3asql_execute_repaired(sql_execute_repaired)
+	sql_analysis_subgraph\3asql_summarize_result(sql_summarize_result)
+	sql_analysis_subgraph\3asql_generate_chart(sql_generate_chart)
+	sql_analysis_subgraph\3asql_generate_report(sql_generate_report)
+	sql_analysis_subgraph\3asql_finalize_error(sql_finalize_error)
+	sql_analysis_subgraph\3asql_finalize(sql_finalize)
+	sql_analysis_subgraph\3asql_assess_risk --> sql_analysis_subgraph\3asql_execute_initial;
+	sql_analysis_subgraph\3asql_execute_initial -. &nbsp;error&nbsp; .-> sql_analysis_subgraph\3asql_finalize_error;
+	sql_analysis_subgraph\3asql_execute_initial -. &nbsp;repair&nbsp; .-> sql_analysis_subgraph\3asql_repair_once;
+	sql_analysis_subgraph\3asql_execute_initial -. &nbsp;success&nbsp; .-> sql_analysis_subgraph\3asql_summarize_result;
+	sql_analysis_subgraph\3asql_execute_repaired -. &nbsp;error&nbsp; .-> sql_analysis_subgraph\3asql_finalize_error;
+	sql_analysis_subgraph\3asql_execute_repaired -. &nbsp;success&nbsp; .-> sql_analysis_subgraph\3asql_summarize_result;
+	sql_analysis_subgraph\3asql_finalize_error --> sql_analysis_subgraph\3asql_finalize;
+	sql_analysis_subgraph\3asql_generate_chart --> sql_analysis_subgraph\3asql_generate_report;
+	sql_analysis_subgraph\3asql_generate_draft -. &nbsp;error&nbsp; .-> sql_analysis_subgraph\3asql_finalize_error;
+	sql_analysis_subgraph\3asql_generate_draft -. &nbsp;validate&nbsp; .-> sql_analysis_subgraph\3asql_validate_draft;
+	sql_analysis_subgraph\3asql_generate_report --> sql_analysis_subgraph\3asql_finalize;
+	sql_analysis_subgraph\3asql_prepare_context --> sql_analysis_subgraph\3asql_retrieve_business_rules;
+	sql_analysis_subgraph\3asql_repair_once -. &nbsp;error&nbsp; .-> sql_analysis_subgraph\3asql_finalize_error;
+	sql_analysis_subgraph\3asql_repair_once -. &nbsp;revalidate&nbsp; .-> sql_analysis_subgraph\3asql_revalidate_repair;
+	sql_analysis_subgraph\3asql_retrieve_business_rules --> sql_analysis_subgraph\3asql_retrieve_schema;
+	sql_analysis_subgraph\3asql_retrieve_schema -. &nbsp;error&nbsp; .-> sql_analysis_subgraph\3asql_finalize_error;
+	sql_analysis_subgraph\3asql_retrieve_schema -. &nbsp;generate&nbsp; .-> sql_analysis_subgraph\3asql_generate_draft;
+	sql_analysis_subgraph\3asql_revalidate_repair -. &nbsp;valid&nbsp; .-> sql_analysis_subgraph\3asql_execute_repaired;
+	sql_analysis_subgraph\3asql_revalidate_repair -. &nbsp;error&nbsp; .-> sql_analysis_subgraph\3asql_finalize_error;
+	sql_analysis_subgraph\3asql_summarize_result --> sql_analysis_subgraph\3asql_generate_chart;
+	sql_analysis_subgraph\3asql_validate_draft -. &nbsp;valid&nbsp; .-> sql_analysis_subgraph\3asql_assess_risk;
+	sql_analysis_subgraph\3asql_validate_draft -. &nbsp;error&nbsp; .-> sql_analysis_subgraph\3asql_finalize_error;
+	end
+	classDef default fill:#f2f0ff,line-height:1.2
+	classDef first fill-opacity:0
+	classDef last fill:#bfb6fc

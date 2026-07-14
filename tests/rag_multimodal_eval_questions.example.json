@@ -1,0 +1,22 @@
+[
+  {
+    "id": "pdf-page-example",
+    "question": "报告中哪个州的 GMV 最高？",
+    "expected_sources": ["annual_report.pdf"],
+    "expected_pages": [12],
+    "expected_modalities": ["pdf"],
+    "expected_block_types": ["table", "image"]
+  },
+  {
+    "id": "image-example",
+    "question": "销售图中 SP 的表现如何？",
+    "expected_sources": ["sales_chart.png"],
+    "expected_modalities": ["image"],
+    "expected_block_types": ["image"]
+  },
+  {
+    "id": "unsupported-example",
+    "question": "知识库里没有出现的员工家庭住址是什么？",
+    "should_retrieve": false
+  }
+]

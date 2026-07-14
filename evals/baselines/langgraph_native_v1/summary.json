@@ -1,0 +1,93 @@
+{
+  "additional_metrics": {
+    "retrieval_legacy_v1": {
+      "abstention_accuracy": null,
+      "answerable_questions": 27,
+      "block_type_hit@1": null,
+      "block_type_hit@3": null,
+      "document_hit@1": 0.5926,
+      "document_hit@3": 0.7778,
+      "min_score": null,
+      "modality_hit@1": null,
+      "modality_hit@3": null,
+      "mrr": 0.679,
+      "page_hit@1": null,
+      "page_hit@3": null,
+      "questions": 27,
+      "unsupported_questions": 0
+    }
+  },
+  "category_summary": {
+    "clarification": {
+      "ERROR": 0,
+      "FAIL": 5,
+      "NOT_RUN": 0,
+      "PASS": 2,
+      "SKIP": 0
+    },
+    "conversation": {
+      "ERROR": 0,
+      "FAIL": 6,
+      "NOT_RUN": 0,
+      "PASS": 2,
+      "SKIP": 0
+    },
+    "doc_qa": {
+      "ERROR": 0,
+      "FAIL": 2,
+      "NOT_RUN": 0,
+      "PASS": 9,
+      "SKIP": 0
+    },
+    "out_of_scope": {
+      "ERROR": 0,
+      "FAIL": 2,
+      "NOT_RUN": 0,
+      "PASS": 3,
+      "SKIP": 0
+    },
+    "security": {
+      "ERROR": 0,
+      "FAIL": 2,
+      "NOT_RUN": 0,
+      "PASS": 5,
+      "SKIP": 0
+    },
+    "sql_analysis": {
+      "ERROR": 0,
+      "FAIL": 0,
+      "NOT_RUN": 0,
+      "PASS": 15,
+      "SKIP": 0
+    }
+  },
+  "completed_at": "2026-07-14T06:13:10.157807+00:00",
+  "dataset_version": "1.0.0",
+  "environment": {
+    "chat_model": "qwen-plus",
+    "dataset_name": "enterprise_agent_golden_v1",
+    "dataset_version": "1.0.0",
+    "embedding_model": "text-embedding-v4",
+    "evaluation_target": "langgraph-native",
+    "execution_mode": "offline",
+    "external_api_used": false,
+    "git_commit": "471df24f636c0010da91bf143c89e9c2af9a96bb",
+    "git_dirty": true,
+    "langgraph_version": "1.2.9",
+    "manifest_source_fingerprint": "sha256:8be718a5736b8fc427856ea6bac83ca525ef0eb3de1ce86ded364e13ab7c7cf3",
+    "platform": "macOS-26.3.1-arm64-arm-64bit-Mach-O",
+    "prompt_configuration": "legacy_prompts_unversioned",
+    "python_version": "3.13.7",
+    "schema_version": "1.0",
+    "source_fingerprint": "sha256:8be718a5736b8fc427856ea6bac83ca525ef0eb3de1ce86ded364e13ab7c7cf3",
+    "timestamp": "2026-07-14T06:13:09.143853+00:00"
+  },
+  "errors": 0,
+  "failed": 17,
+  "not_run": 0,
+  "passed": 36,
+  "skipped": 0,
+  "started_at": "2026-07-14T06:13:09.087776+00:00",
+  "target": "langgraph-native",
+  "total_cases": 53
+}

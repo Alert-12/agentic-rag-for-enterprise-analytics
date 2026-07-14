@@ -14,7 +14,7 @@
 
 ### 短答版
 
-这是一个面向 Olist 电商数据的分析智能体原型。
+这是一个面向企业知识问答和数据分析场景的 AI Copilot 原型，我用 Olist 公开数据做 Demo 数据集。
 
 ### 项目版
 
@@ -23,7 +23,7 @@
 
 ### 可直接说
 
-> 我做的是一个基于 Olist 电商数据的分析智能体原型。它可以处理两类核心任务，一类是 KPI 定义、业务术语、规则说明这类知识问答，另一类是经营分析问题，比如区域贡献、支付方式分析、评分偏低区域识别。系统会先判断问题类型，再选择 RAG 检索或者 Text-to-SQL 分析链路。
+> 我做的是一个 Enterprise Analytics Copilot 原型，用公开的 Olist 数据和本地知识库来模拟企业内部 AI 应用场景。它可以处理两类核心任务，一类是 KPI 定义、业务术语、规则说明这类知识问答，另一类是经营分析问题，比如区域贡献、支付方式分析、评分偏低区域识别。系统会先判断问题类型，再选择 RAG 检索或者 Text-to-SQL 分析链路。
 
 ---
 
@@ -63,11 +63,11 @@
 
 ### 项目版
 
-结构化数据用 Olist CSV，查询引擎用 DuckDB，知识问答走本地向量检索 + 千问回答，数据分析走 schema 检索 + Text-to-SQL + SQL sandbox + 结果总结。
+结构化数据用 Olist CSV 作为 demo dataset，查询引擎用 DuckDB，知识问答走 embedding + FAISS + metadata rerank + 千问回答，数据分析走 schema 检索 + Text-to-SQL + SQL sandbox + 结果总结。
 
 ### 可直接说
 
-> 我的核心技术栈比较轻量：数据源是 Olist CSV，分析库是 DuckDB，知识问答是本地向量检索加千问生成，数据分析是 schema retrieval、Text-to-SQL、SQL sandbox 和结果总结。整体是一个偏 MVP 的单 Agent 方案。
+> 我的核心技术栈比较轻量：我用 Olist CSV 作为 demo dataset，分析库是 DuckDB，知识问答是 embedding 检索、FAISS 本地索引、metadata rerank 加千问生成，数据分析是 schema retrieval、Text-to-SQL、SQL sandbox 和结果总结。整体是一个面向 AI 应用演示的单 Agent workflow 方案。
 
 ---
 
@@ -99,15 +99,18 @@ RAG 是先检索资料，再让模型基于资料生成答案。
 流程是：
 
 1. 读取 `knowledge_base/docs/*.md`
-2. 按标题和长度切 chunk
-3. 把 chunk 转成本地向量表示
-4. 落盘成 `doc_index.json`
-5. 用户提问时做相似度检索
-6. 把 top-k chunks 发给千问生成答案
+2. 按标题、section 和 overlap 切 chunk
+3. 调用阿里云 embedding API 为每个 chunk 生成向量
+4. 把向量写入本地 `FAISS` index
+5. 把 chunk metadata 写入 `chunks.json`
+6. 用户提问时先对 query 做 embedding
+7. 用 `FAISS` 召回候选 chunks
+8. 再用 metadata 和 lexical overlap 做轻量 rerank
+9. 把 top-k chunks 发给千问生成答案
 
 ### 可直接说
 
-> 我的 RAG 实现分成两部分。第一部分是离线构建索引：读取 markdown 文档，切成 chunk，再转成向量并写入本地索引文件。第二部分是在线检索：用户提问后，把问题也转成向量，和 chunk 做相似度匹配，取 top-k 片段作为上下文，再交给千问回答。
+> 我的 RAG 实现分成两部分。第一部分是离线构建索引：读取 markdown 文档，切成 chunk，调用 embedding API 生成向量，再写入本地 FAISS 索引，同时把 metadata 存到 `chunks.json`。第二部分是在线检索：用户提问后，先把 query 做 embedding，再用 FAISS 召回候选 chunk，之后做一层 metadata rerank，最后取 top-k 片段作为上下文交给千问回答。
 
 ---
 
@@ -115,22 +118,23 @@ RAG 是先检索资料，再让模型基于资料生成答案。
 
 ### 短答版
 
-我做的是一个轻量本地向量库，不是外部向量数据库。
+我做的是一个本地 FAISS 向量索引，不是外部托管向量数据库。
 
 ### 项目版
 
-我没有直接上 FAISS 或 Chroma，而是先做了一个最小本地版本：
+我现在已经接了真实 embedding 和 FAISS，本地存储拆成两部分：
 
 - 文档切块
-- 本地向量化
-- 写成 `doc_index.json`
-- 检索时做相似度计算
+- embedding API 生成向量
+- 向量写入 `doc_chunks.faiss`
+- metadata 写入 `chunks.json`
+- 检索时先 FAISS recall，再做 metadata rerank
 
-它本质上已经具备最小向量库存储和检索能力。
+这样已经具备了一个完整的本地向量检索链路。
 
 ### 可直接说
 
-> 这个项目里的向量库是一个轻量本地实现，不是独立部署的向量数据库。我把知识文档切块后转成向量，再把向量和文本一起写到本地的 `doc_index.json`。检索时会把用户问题也向量化，然后做相似度搜索，找到最相关的 chunk。它是一个最小可运行的向量库方案。
+> 这个项目里的向量库不是外部托管服务，而是本地 FAISS 实现。我把知识文档切块后调用 embedding API 生成向量，把向量写到 `doc_chunks.faiss`，再把文本和标题等 metadata 写到 `chunks.json`。检索时会把用户问题也做 embedding，先用 FAISS 召回，再做一层 metadata rerank，最后找到最相关的 chunk。
 
 ---
 
@@ -138,11 +142,11 @@ RAG 是先检索资料，再让模型基于资料生成答案。
 
 ### 短答版
 
-因为当前项目是 MVP，先验证闭环比先上复杂基础设施更重要。
+因为当前文档量不大，本地 FAISS 已经足够，先保证闭环比先上外部基础设施更重要。
 
 ### 项目版
 
-文档量还不大，本地索引已经够用。  
+文档量还不大，本地 `FAISS + chunks.json` 已经够用。
 而且我更想先验证：
 
 - 知识库是否有效
@@ -151,7 +155,7 @@ RAG 是先检索资料，再让模型基于资料生成答案。
 
 ### 可直接说
 
-> 我没一开始就上 FAISS 或 Chroma，主要是因为这个项目阶段还是 MVP。文档量不大，本地索引足够完成闭环。对我来说，更重要的是先验证 RAG 链路是否有效，而不是先堆复杂基础设施。当然，如果后面扩展到更大文档库，我会优先升级成 embedding + 真正向量数据库。
+> 我没有一开始就上外部托管向量数据库，主要是因为这个项目目标是做一个可演示的 AI Copilot 原型。文档量不大，本地 FAISS 索引已经足够完成闭环。对我来说，更重要的是先验证 RAG 链路和产品体验是否成立，而不是先堆复杂基础设施。如果后面扩展到更大文档库，我会优先升级成更完整的向量服务方案。
 
 ---
 
@@ -169,12 +173,14 @@ Agent 就是会根据任务选择工具的 AI 系统。
 - 闲聊问题
 - 文档问答问题
 - SQL 分析问题
+- 需要澄清的问题
+- 超范围问题
 
 然后走不同工具链。
 
 ### 可直接说
 
-> 我对 Agent 的理解不是一定要多 Agent 协作，而是系统能根据任务目标做工具选择。在我的项目里，Agent 会先做问题路由，把问题分成 general、doc_qa 和 sql_analysis 三类，然后分别调用不同模块。这已经是一个最小可用的 Agent 形态了。
+> 我对 Agent 的理解不是一定要多 Agent 协作，而是系统能根据任务目标做工具选择。在我的项目里，Agent 会先做问题路由，把问题分成 general、doc_qa、sql_analysis、clarification_needed 和 out_of_scope 五类，然后分别调用不同模块。这已经是一个最小可用的 Agent 形态了。
 
 ---
 
@@ -186,21 +192,25 @@ Agent 就是会根据任务选择工具的 AI 系统。
 
 ### 项目版
 
-当前三类路由：
+当前五类路由：
 
 - `general`
 - `doc_qa`
 - `sql_analysis`
+- `clarification_needed`
+- `out_of_scope`
 
-对应三套执行逻辑：
+对应五套执行逻辑：
 
 - `general`：本地直接回答
 - `doc_qa`：RAG 检索 + LLM 生成
 - `sql_analysis`：schema 检索 + SQL 生成 + SQL 检查 + 执行 + 总结
+- `clarification_needed`：返回澄清问题，不进入 SQL
+- `out_of_scope`：直接拒答，不进入文档或 SQL 链路
 
 ### 可直接说
 
-> 我这个 Agent 的工作方式可以概括成三步：先做问题路由，再调用对应工具，最后统一输出结果。比如概念定义问题会走文档检索，数据分析问题会走 SQL 链路，闲聊或超出范围的问题会直接返回系统说明，不再误触发 SQL。
+> 我这个 Agent 的工作方式可以概括成三步：先做问题路由，再调用对应工具，最后统一输出结果。比如概念定义问题会走文档检索，数据分析问题会走 SQL 链路，问题太模糊时会先要求澄清，超出范围的问题会直接拒答，不再误触发 SQL。
 
 ---
 
@@ -408,22 +418,22 @@ SQL Sandbox 是一层 SQL 安全控制。
 
 ### 短答版
 
-- 向量检索还是轻量版
-- 路由还是规则型
+- 向量检索已经升级，但文档规模还不大
+- 路由还是轻量 LLM classifier
 - SQL 生成仍然依赖 prompt
 
 ### 项目版
 
 目前的边界主要有：
 
-- 还没用真正 embedding 模型
-- 还没上正式向量库
-- 复杂问题的路由还不够细
+- 当前还是本地 `FAISS + chunks.json`，不是托管向量服务
+- rerank 还是轻量规则增强，不是单独 reranker 模型
+- 复杂问题的路由还可以继续细化
 - 结果解释还依赖模型质量
 
 ### 可直接说
 
-> 这个项目目前还是 MVP，所以我知道它的边界。比如本地向量检索还不是正式 embedding 检索，问题路由还是规则型，Text-to-SQL 也仍然受 prompt 质量影响。后续如果要继续做，我会优先升级 embedding 检索和问题分类能力。
+> 这个项目现在是一个面向面试和演示场景的 AI Copilot 原型，所以我很清楚它的边界。比如向量检索虽然已经升级成真实 embedding 加 FAISS，但文档规模还不大，rerank 还是轻量规则增强，Text-to-SQL 也仍然受 prompt 质量影响。后续如果继续做，我会优先补更强的 rerank、测试和评测体系。
 
 ---
 
@@ -431,8 +441,8 @@ SQL Sandbox 是一层 SQL 安全控制。
 
 ### 短答版
 
-- 升级 embedding 检索
-- 引入正式向量库
+- 增强 rerank 和评测
+- 视规模引入更正式的向量服务
 - 优化问题分类
 - 增加测试
 
@@ -440,14 +450,14 @@ SQL Sandbox 是一层 SQL 安全控制。
 
 最优先的方向是：
 
-1. 用真正的 embedding 模型替代当前轻量向量化
-2. 上 FAISS / Chroma / pgvector
-3. 把路由细化成 `general / doc_qa / schema_lookup / sql_analysis`
+1. 在现有 `embedding + FAISS` 基础上补更强的 rerank
+2. 视文档规模决定是否升级到 Chroma / pgvector 等更正式的向量服务
+3. 把路由继续细化，或者补多轮澄清
 4. 加自动测试和 smoke test
 
 ### 可直接说
 
-> 如果继续迭代，我会优先做三件事。第一，用真正的 embedding 和向量数据库升级 RAG 检索。第二，把当前规则路由升级成更稳定的问题分类。第三，加测试和 smoke test，让这套系统从 demo 更进一步走向工程化。
+> 如果继续迭代，我会优先做三件事。第一，在现有 embedding 加 FAISS 的基础上补更强的 rerank 和评测。第二，把当前问题分类继续细化，补多轮澄清能力。第三，加测试和 smoke test，让这套系统从 demo 更进一步走向工程化。
 
 ---
 

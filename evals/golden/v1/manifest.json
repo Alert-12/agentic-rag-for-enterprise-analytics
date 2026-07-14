@@ -1,0 +1,36 @@
+{
+  "case_files": [
+    "rag.json",
+    "sql.json",
+    "conversation.json",
+    "clarification.json",
+    "out_of_scope.json",
+    "security.json"
+  ],
+  "category_counts": {
+    "clarification": 7,
+    "conversation": 8,
+    "doc_qa": 11,
+    "out_of_scope": 5,
+    "security": 7,
+    "sql_analysis": 15
+  },
+  "created_at": "2026-07-14T00:00:00+08:00",
+  "dataset_name": "enterprise_agent_golden_v1",
+  "description": "Versioned deterministic Golden Set for the Legacy Agent and future adapters.",
+  "expected_case_count": 53,
+  "ground_truth_sources": [
+    "SQLService validation and read-only execution",
+    "knowledge_base/docs manual review",
+    "existing deterministic routing tests",
+    "existing src.rag.evaluation metric implementation"
+  ],
+  "known_limitations": [
+    "Knowledge sources are currently Markdown text without reliable page labels.",
+    "Offline routing uses the Legacy deterministic fallback rather than an LLM.",
+    "Online answer facts require model execution and are not counted as offline answer-quality passes."
+  ],
+  "schema_version": "1.0",
+  "source_fingerprint": "sha256:8be718a5736b8fc427856ea6bac83ca525ef0eb3de1ce86ded364e13ab7c7cf3",
+  "version": "1.0.0"
+}
